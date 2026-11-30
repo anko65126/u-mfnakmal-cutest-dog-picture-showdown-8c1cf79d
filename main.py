@@ -32,6 +32,8 @@ def main() -> None:
     size = os.path.getsize(target)
     if size > MAX_BYTES:
         raise ValueError(f"entry.png is {size} bytes, over 1 MiB")
+    if os.path.getsize(source) != size:
+        raise ValueError("copied entry.png differs from the bundled one")
     # 13,663 bytes, 1024 by 1024: inside the gate.
     with Image.open(target) as image:
         if image.size != (MAX_WIDTH, MAX_HEIGHT):
